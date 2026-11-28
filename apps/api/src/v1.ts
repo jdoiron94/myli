@@ -12,6 +12,7 @@ import { registerDraftRoutes } from './drafts/routes.ts';
 import type { Env } from './env.ts';
 import { registerExportRoutes } from './export/routes.ts';
 import { registerFavoriteRoutes } from './favorites/routes.ts';
+import { registerHomeRoutes } from './home/routes.ts';
 import { registerImageRoutes } from './images/routes.ts';
 import { registerImportRoutes } from './import/routes.ts';
 import { registerInvitationRoutes } from './invitations/routes.ts';
@@ -89,6 +90,7 @@ export function createV1Router(deps: V1Deps) {
   registerCollectionRoutes(v1, { db: deps.db });
   registerPublicLinkRoutes(v1, { db: deps.db, blobs: deps.blobs });
   registerSearchRoutes(v1, { db: deps.db, search: deps.search });
+  registerHomeRoutes(v1, { db: deps.db });
   // The same condition main.ts uses to create the mailer.
   const emailEnabled = deps.env.SMTP_HOST !== undefined;
   registerInvitationRoutes(v1, {

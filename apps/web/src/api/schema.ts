@@ -4524,6 +4524,63 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/home": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get what home shows
+         * @description Anyone signed in. Each row of home at once, up to 4 recipes each, with the reader’s drafts and the tags to browse by, all counting only recipes the reader may see. From the database, not search, so it answers while search is unavailable.
+         */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description What home shows. */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Home"];
+                    };
+                };
+                /** @description The request failed validation. */
+                422: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ValidationProblem"];
+                    };
+                };
+                /** @description Any other error, as RFC 9457 problem details. */
+                default: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/invitations": {
         parameters: {
             query?: never;
@@ -6354,6 +6411,35 @@ export interface components {
                  */
                 queuedAt: string;
             } | null;
+        };
+        Home: {
+            /** @description The drafts the reader saved last, on recipes they may still edit, the latest first. Viewers have none. */
+            drafts: components["schemas"]["HomeDraft"][];
+            /** @description Recipes others shared, newest first. */
+            fromOthers: components["schemas"]["RecipeSummary"][];
+            /** @description Rated recipes, best first, by the Bayesian average that search sorts by rating with. */
+            topRated: components["schemas"]["RecipeSummary"][];
+            /** @description The reader’s favorites, the latest chosen first. Viewers keep none. */
+            favorites: components["schemas"]["RecipeSummary"][];
+            /** @description Recipes that take 30 minutes or less in all, newest first. */
+            quick: components["schemas"]["RecipeSummary"][];
+            /** @description The tags of the most recipes the reader may see, most first, leaving out allergens, which search can only exclude. */
+            tags: components["schemas"]["HomeTag"][];
+        };
+        HomeDraft: {
+            recipeId: string;
+            /** @description The title in the draft, which may differ from the published one. */
+            title: string;
+            /** Format: date-time */
+            savedAt: string;
+        };
+        HomeTag: {
+            id: number;
+            type: components["schemas"]["TagType"];
+            /** @description As its creator wrote it. Allergens are lowercase: "tree nuts". */
+            name: string;
+            /** @description How many recipes the reader may see have it. */
+            recipes: number;
         };
         InvitationList: {
             /** @description Open invitations, newest first. */

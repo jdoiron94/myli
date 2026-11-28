@@ -3890,6 +3890,114 @@
           "rebuild"
         ]
       },
+      "Home": {
+        "type": "object",
+        "properties": {
+          "drafts": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/HomeDraft"
+            },
+            "description": "The drafts the reader saved last, on recipes they may still edit, the latest first. Viewers have none."
+          },
+          "fromOthers": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/RecipeSummary"
+            },
+            "maxItems": 4,
+            "description": "Recipes others shared, newest first."
+          },
+          "topRated": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/RecipeSummary"
+            },
+            "maxItems": 4,
+            "description": "Rated recipes, best first, by the Bayesian average that search sorts by rating with."
+          },
+          "favorites": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/RecipeSummary"
+            },
+            "maxItems": 4,
+            "description": "The reader’s favorites, the latest chosen first. Viewers keep none."
+          },
+          "quick": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/RecipeSummary"
+            },
+            "maxItems": 4,
+            "description": "Recipes that take 30 minutes or less in all, newest first."
+          },
+          "tags": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/HomeTag"
+            },
+            "maxItems": 12,
+            "description": "The tags of the most recipes the reader may see, most first, leaving out allergens, which search can only exclude."
+          }
+        },
+        "required": [
+          "drafts",
+          "fromOthers",
+          "topRated",
+          "favorites",
+          "quick",
+          "tags"
+        ]
+      },
+      "HomeDraft": {
+        "type": "object",
+        "properties": {
+          "recipeId": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string",
+            "description": "The title in the draft, which may differ from the published one."
+          },
+          "savedAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "recipeId",
+          "title",
+          "savedAt"
+        ]
+      },
+      "HomeTag": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "exclusiveMinimum": 0
+          },
+          "type": {
+            "$ref": "#/components/schemas/TagType"
+          },
+          "name": {
+            "type": "string",
+            "description": "As its creator wrote it. Allergens are lowercase: \"tree nuts\"."
+          },
+          "recipes": {
+            "type": "integer",
+            "exclusiveMinimum": 0,
+            "description": "How many recipes the reader may see have it."
+          }
+        },
+        "required": [
+          "id",
+          "type",
+          "name",
+          "recipes"
+        ]
+      },
       "InvitationList": {
         "type": "object",
         "properties": {
@@ -9076,6 +9184,47 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/SearchIndexStatus"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "The request failed validation.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ValidationProblem"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Any other error, as RFC 9457 problem details.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/home": {
+      "get": {
+        "tags": [
+          "Home"
+        ],
+        "summary": "Get what home shows",
+        "description": "Anyone signed in. Each row of home at once, up to 4 recipes each, with the reader’s drafts and the tags to browse by, all counting only recipes the reader may see. From the database, not search, so it answers while search is unavailable.",
+        "responses": {
+          "200": {
+            "description": "What home shows.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Home"
                 }
               }
             }

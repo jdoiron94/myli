@@ -416,7 +416,13 @@ Different filters all apply. Excluding values leaves out recipes with any of the
 
 **Browsing**
 - Home lists every recipe the reader may see, newest first, 24 to a page, straight from the database (`GET /recipes`), so it works while search is unavailable. The page is in the address.
-- Home may later gain curated categories above the list. They aren't planned for a phase yet.
+- **Home's rows** (`GET /home`) come from the database too, and hold only recipes the reader may see. Each has up to four recipes:
+  - **Pick up where you left off:** the drafts the reader saved last, on recipes they may still edit, the latest first. All of them, since there's no other list of them. Viewers have none.
+  - **New from the household:** recipes others shared, newest first. A recipe is dated by when it was written, even if it was shared later: sharing doesn't record when.
+  - **Top rated:** recipes someone has rated, best first, by search's rating sort (the Bayesian average above). One nobody has rated would rank above one rated poorly, so it's left out.
+  - **Your favorites:** the reader's favorites, the latest chosen first. Viewers keep none.
+  - **Quick to make:** recipes that take 30 minutes or less in all, newest first, as search's range counts them.
+  - **Browse by tag:** the twelve tags of the most recipes the reader may see, most first, leaving out allergens, which search can only exclude.
 
 ### 3.5 Grocery lists (editors and admins)
 
