@@ -47,6 +47,12 @@ export const documentTitle = (pageTitle?: string) =>
 export const routes: RouteRecordRaw[] = [
   { path: '/', name: 'home', component: () => import('./pages/HomePage.vue') },
   {
+    path: '/recipes',
+    name: 'recipes',
+    component: () => import('./pages/AllRecipesPage.vue'),
+    meta: { title: 'All recipes' },
+  },
+  {
     path: '/search',
     name: 'search',
     component: () => import('./pages/SearchPage.vue'),

@@ -36,7 +36,7 @@ const countText = async () => {
     .textContent.trim();
 };
 
-describe('home', () => {
+describe('all recipes', () => {
   it('lists the recipes the reader may see, each card going to its recipe', async () => {
     const asked = answerLists(() =>
       listOf([
@@ -55,7 +55,7 @@ describe('home', () => {
         }),
       ]),
     );
-    await renderApp('/');
+    await renderApp('/recipes');
 
     const cards = within(await recipeList()).getAllByRole('article');
     expect(await countText()).toBe('2 recipes');
@@ -80,7 +80,7 @@ describe('home', () => {
         sampleSummary({ id: 'buns', title: 'Cardamom Buns' }),
       ]),
     );
-    await renderApp('/');
+    await renderApp('/recipes');
 
     const cards = within(await recipeList()).getAllByRole('article');
     const photos = cards.map((card) => card.querySelector('img'));
@@ -98,7 +98,7 @@ describe('home', () => {
         return problemResponse(503, 'Search is unavailable right now.');
       }),
     );
-    await renderApp('/');
+    await renderApp('/recipes');
 
     await recipeList();
     expect(screen.queryByRole('alert')).toBeNull();
@@ -113,12 +113,12 @@ describe('home', () => {
         page,
       }),
     );
-    const { router, user } = await renderApp('/?page=2');
+    const { router, user } = await renderApp('/recipes?page=2');
     const pages = await screen.findByRole('navigation', { name: 'Pages' });
     await screen.findByRole('link', { name: 'Recipe 2' });
     expect(pages.textContent).toContain('Page 2 of 3');
     expect(within(pages).getByRole('link', { name: 'Previous page' }).getAttribute('href')).toBe(
-      '/',
+      '/recipes',
     );
 
     await user.click(within(pages).getByRole('link', { name: 'Next page' }));
@@ -134,7 +134,7 @@ describe('home', () => {
 
   it('shows the first page for an address that asks for a page that can’t be', async () => {
     const asked = answerLists(() => listOf([sampleSummary()]));
-    await renderApp('/?page=two');
+    await renderApp('/recipes?page=two');
 
     await recipeList();
     expect(asked).toEqual(['1']);
@@ -142,17 +142,17 @@ describe('home', () => {
 
   it('links to the first page from a page past the last', async () => {
     answerLists((page) => listOf([], { total: 3, totalPages: 1, page }));
-    await renderApp('/?page=4');
+    await renderApp('/recipes?page=4');
 
     expect(await countText()).toBe('3 recipes');
     expect(screen.getByText(/There are no recipes on this page/)).toBeDefined();
     expect(screen.getByRole('link', { name: 'Go to the first page' }).getAttribute('href')).toBe(
-      '/',
+      '/recipes',
     );
   });
 
   it('offers editors to write the first recipe, when there are none yet', async () => {
-    await renderApp('/');
+    await renderApp('/recipes');
 
     expect(await countText()).toBe('No recipes yet.');
     expect(screen.getByRole('link', { name: 'Write the first one' }).getAttribute('href')).toBe(
@@ -162,7 +162,7 @@ describe('home', () => {
   });
 
   it('doesn’t offer viewers to write one, since they can’t', async () => {
-    await renderApp('/', { signedInAs: 'viewer' });
+    await renderApp('/recipes', { signedInAs: 'viewer' });
 
     expect(await countText()).toBe('No recipes yet.');
     expect(screen.queryByRole('link', { name: 'Write the first one' })).toBeNull();
@@ -175,7 +175,7 @@ describe('home', () => {
         failing ? problemResponse(500, 'Boom.') : HttpResponse.json(listOf([sampleSummary()])),
       ),
     );
-    const { user } = await renderApp('/');
+    const { user } = await renderApp('/recipes');
 
     expect((await screen.findByRole('alert')).textContent.trim()).toBe(
       "Something went wrong on myli's server. Try again in a moment.",
