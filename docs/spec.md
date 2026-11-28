@@ -637,6 +637,7 @@ Each phase is delivered as small, atomic increments, each reviewed on its own (s
 | **3. Grocery lists** | A collection's grocery list: aggregation, normalization and dedup, servings per recipe, check-off, printing; emptying a collection |
 | **4. Best effort and polish** | URL import; JSON and JSON-LD export; full-instance export; backup and restore tooling; the S3 blob storage adapter, tested against Garage; finished documentation |
 | **5. Accounts** | The Account page; email verification; changing and resetting passwords; profile photos, with initials when there's none |
+| **6. Home** | Home's rows: the reader's drafts, recently added, top rated, favorites, quick to make and the most used tags; every recipe on a page of its own; who wrote each recipe on its card; recent activity |
 
 Before Phase 2, saving a recipe changed its published version directly. Deleting one has always set `deleted_at`, so recipes deleted then are in the trash too, counted from when they were deleted.
 
