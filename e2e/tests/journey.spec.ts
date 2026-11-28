@@ -919,6 +919,42 @@ test('the recipe is revised, deleted and restored from the trash', async ({ page
   });
 });
 
+test('someone else finds what was done lately on home, and all of it on the Activity page', async ({
+  page,
+}) => {
+  await page.goto('/login');
+  await page.getByRole('textbox', { name: 'Email' }).fill(MEMBER.email);
+  await signIn(page, MEMBER);
+  await expect(heading(page, 'Home')).toBeVisible();
+
+  await test.step('home shows the latest of what the admin did, newest first', async () => {
+    // Deleting and restoring it aren't activity; publishing and commenting are.
+    await expect(
+      page.getByRole('region', { name: 'Recent activity' }).getByRole('listitem'),
+    ).toHaveText([
+      /Grace Hopper changed Weeknight Bread\s*Restored from revision #1/,
+      /Grace Hopper changed Weeknight Bread\s*Serves more/,
+      /Grace Hopper commented on Weeknight Bread\s*Crusty, as promised\./,
+      /Grace Hopper added Weeknight Bread/,
+    ]);
+    await checkPage(page);
+  });
+
+  await test.step('the Activity page has all of it, each change linking to what it changed', async () => {
+    await page.getByRole('link', { name: 'See all activity' }).click();
+    await expect(heading(page, 'Recent activity')).toBeVisible();
+    const items = page.getByRole('list', { name: 'Recent activity' }).getByRole('listitem');
+    await expect(items).toHaveCount(4);
+    await expect(items.nth(1)).toContainText('Changed: Servings, Ingredients');
+    await checkPage(page);
+
+    await items.nth(1).getByRole('link', { name: 'See what changed in Weeknight Bread' }).click();
+    await expect(
+      page.getByRole('table', { name: 'Details' }).getByRole('row', { name: /Servings/ }),
+    ).toHaveText(/Servings\s*8\s*10/);
+  });
+});
+
 test('the recipe is shared through a public link, which opens for anyone until it’s revoked', async ({
   page,
   newContext,

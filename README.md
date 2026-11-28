@@ -4,7 +4,7 @@
 
 A self-hosted recipe manager for your household, run with Docker Compose.
 
-> **Status: Phase 6 of the [roadmap](#roadmap), a livelier home page, is under way:** home's rows of recipes are done, and recent activity comes next. Recipes, search, scaling, favorites, collections and their grocery lists, notes, cook mode, revisions, the trash, comments, ratings, public links, importing from a link, exports, keeping photos in S3, nightly backups with a restore command, and accounts with verified addresses, password resets and profile photos all work, and [Running myli](docs/operating.md) covers running it.
+> **Status: every phase of the [roadmap](#roadmap) is done.** A home page of rows of recipes and recent activity, recipes, search, scaling, favorites, collections and their grocery lists, notes, cook mode, revisions, the trash, comments, ratings, public links, importing from a link, exports, keeping photos in S3, nightly backups with a restore command, and accounts with verified addresses, password resets and profile photos all work, and [Running myli](docs/operating.md) covers running it.
 
 ## Features
 
@@ -15,7 +15,7 @@ What myli does:
 - **Import from a link:** a recipe site's page fills in a new recipe, photo included, to check before saving.
 - **Export:** download a recipe as JSON, or as schema.org JSON-LD for other recipe apps. Admins download every recipe they can see, with its history and photos, as one archive.
 - **Search:** typo-tolerant full-text search, ingredient autocomplete, filtering on several ingredients, and filters for cuisine, meal type, diet, allergens, difficulty and total time. Sort by rating, recency or time.
-- **Home:** rows of the recipes recently added, the top rated, your favorites and the quick to make, the drafts you left unfinished, and the most used tags to browse by, each card saying who wrote it. Every recipe is a page away.
+- **Home:** rows of the recipes recently added, the top rated, your favorites and the quick to make, the drafts you left unfinished, and the most used tags to browse by, each card saying who wrote it. Below them, what others did lately: recipes added, changes published with what they changed, and comments, with all of it on an Activity page. Every recipe is a page away.
 - **Collaboration:**
   - drafts and published versions
   - full revision history, with side-by-side comparison and restore
@@ -130,7 +130,7 @@ Each significant decision is recorded as an [Architecture Decision Record](docs/
 | 3. Grocery lists | A collection's ingredients added up, with servings per recipe, unit conversion and duplicates merged; check-off and printing | Done |
 | 4. Polish | URL import, exports, S3 storage for photos, backup and restore tooling, an operator guide | Done |
 | 5. Accounts | An Account page, email verification, changing and resetting passwords, profile photos | Done |
-| 6. Home | Rows of recipes on home, every recipe on a page of its own, recent activity | In progress |
+| 6. Home | Rows of recipes on home, every recipe on a page of its own, recent activity | Done |
 
 ## License
 
