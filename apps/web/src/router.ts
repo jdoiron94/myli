@@ -63,6 +63,12 @@ export const routes: RouteRecordRaw[] = [
     meta: { title: 'All recipes' },
   },
   {
+    path: '/activity',
+    name: 'activity',
+    component: () => import('./pages/ActivityPage.vue'),
+    meta: { title: 'Recent activity' },
+  },
+  {
     path: '/search',
     name: 'search',
     component: () => import('./pages/SearchPage.vue'),
