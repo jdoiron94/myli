@@ -9,7 +9,7 @@ import {
 import { eq } from 'drizzle-orm';
 import { MeilisearchApiError, MeilisearchRequestError, type MultiSearchQuery } from 'meilisearch';
 import { describe, expect, it } from 'vitest';
-import { recipe, recipeIngredient } from '../db/schema.ts';
+import { job, recipe, recipeIngredient } from '../db/schema.ts';
 import { insertRecipeImage } from '../images/testing.ts';
 import { createLogger } from '../logger.ts';
 import { setRating } from '../ratings/ratings.ts';
@@ -156,15 +156,26 @@ describe('GET /search/recipes', () => {
         facetDistribution: {},
       }),
     });
-    const { t, user, search } = await setUp({ client });
+    const { t, user, search, logs } = await setUp({ client });
     const { user: other } = await signedInAs(t, 'editor');
     const shared = insertRecipe(t.db, other.id, 'shared');
     const madePrivate = insertRecipe(t.db, other.id, 'private');
     const mine = insertRecipe(t.db, user.id, 'private');
     const deleted = insertRecipe(t.db, other.id, 'shared');
     t.db.update(recipe).set({ deletedAt: new Date() }).where(eq(recipe.id, deleted)).run();
-    hitsFor.push(shared, madePrivate, mine, deleted, 'never-existed');
+    const rebuilds = () =>
+      t.db
+        .select()
+        .from(job)
+        .all()
+        .filter(({ type }) => type === 'search.reindex');
 
+    // In step, it's left as it is.
+    hitsFor.push(shared, mine);
+    expect((await search('')).status).toBe(200);
+    expect(rebuilds()).toEqual([]);
+
+    hitsFor.splice(0, hitsFor.length, shared, madePrivate, mine, deleted, 'never-existed');
     const { hits, totalHits, totalPages } = recipeSearchResultSchema.parse(
       await (await search('')).json(),
     );
@@ -175,6 +186,13 @@ describe('GET /search/recipes', () => {
     ]);
     // Nor are the others counted, so the count matches what's shown.
     expect({ totalHits, totalPages }).toEqual({ totalHits: 2, totalPages: 1 });
+    // What the index says of other pages may be behind too, so it's rebuilt.
+    expect(rebuilds()).toHaveLength(1);
+    expect(
+      logs
+        .filter(({ msg }) => msg === 'the search index is behind the database, rebuilding it')
+        .map(({ behind }) => behind),
+    ).toEqual([3]);
   });
 
   it('shows each hit’s cover photo and ratings, which the index doesn’t hold, from SQLite', async () => {
