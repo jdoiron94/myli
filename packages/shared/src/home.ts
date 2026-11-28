@@ -1,6 +1,6 @@
 import { z } from 'zod';
 import { recipeSummarySchema } from './recipe-list.ts';
-import { tagSchema } from './tags.ts';
+import { tagSchema, tagTypeSchema } from './tags.ts';
 
 /** How many recipes each of home's rows shows at most: one line of four, or two of two. */
 export const HOME_ROW_LENGTH = 4;
@@ -21,6 +21,7 @@ export const homeDraftSchema = z
 
 export const homeTagSchema = tagSchema
   .extend({
+    type: tagTypeSchema.exclude(['allergen']),
     recipes: z.int().positive().describe('How many recipes the reader may see have it.'),
   })
   .meta({ id: 'HomeTag' });

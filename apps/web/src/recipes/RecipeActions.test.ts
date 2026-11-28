@@ -6,7 +6,7 @@ import { answerPreferences } from '@/account/testing.ts';
 import {
   answerDraft,
   apiServer,
-  NO_RECIPES,
+  NO_HOME,
   NO_SEARCH_RESULTS,
   problemResponse,
   renderApp,
@@ -259,7 +259,7 @@ describe('what a reader can do with a recipe', () => {
     held = Promise.withResolvers<undefined>();
     await askTwice('Delete recipe', 'Delete recipe');
     held.resolve(undefined);
-    await screen.findByRole('heading', { level: 1, name: 'Recipes' });
+    await screen.findByRole('heading', { level: 1, name: 'Home' });
 
     expect(sent).toEqual([{ method: 'PUT', visibility: 'shared' }, { method: 'DELETE' }]);
   });
@@ -283,7 +283,7 @@ describe('what a reader can do with a recipe', () => {
       within(screen.getByRole('alertdialog')).getByRole('button', { name: 'Delete recipe' }),
     );
 
-    await screen.findByRole('heading', { level: 1, name: 'Recipes' });
+    await screen.findByRole('heading', { level: 1, name: 'Home' });
     expect(router.currentRoute.value.fullPath).toBe('/');
     expect(status()).toContain('Deleted “Weeknight Bread”.');
     expect(sent).toEqual([{ method: 'DELETE' }]);
@@ -343,7 +343,7 @@ describe('what a reader can do with a recipe', () => {
     await user.click(
       within(screen.getByRole('alertdialog')).getByRole('button', { name: 'Delete recipe' }),
     );
-    await screen.findByRole('heading', { level: 1, name: 'Recipes' });
+    await screen.findByRole('heading', { level: 1, name: 'Home' });
     // Deleting goes home; search is a step further.
     await router.push(path);
 
@@ -357,11 +357,11 @@ describe('what a reader can do with a recipe', () => {
   it('forgets what home loaded before, so it never shows the recipe deleted', async () => {
     await deleteFrom({
       path: '/',
-      heading: 'Recipes',
-      api: '/api/v1/recipes',
-      before: { ...NO_RECIPES, recipes: [bread], total: 1, totalPages: 1 },
-      after: NO_RECIPES,
-      loading: 'Loading recipes…',
+      heading: 'Home',
+      api: '/api/v1/home',
+      before: { ...NO_HOME, recent: [bread] },
+      after: NO_HOME,
+      loading: 'Loading…',
     });
   });
 

@@ -16,7 +16,7 @@ describe('the router', () => {
   it('shows the home page at /, titled with the app name', async () => {
     await renderApp('/');
 
-    await pageHeading('Recipes');
+    await pageHeading('Home');
     expect(document.title).toBe('myli');
   });
 
@@ -28,7 +28,7 @@ describe('the router', () => {
 
     await user.click(screen.getByRole('link', { name: 'Go to the home page' }));
 
-    await pageHeading('Recipes');
+    await pageHeading('Home');
     expect(router.currentRoute.value.path).toBe('/');
     expect(document.title).toBe('myli');
   });
@@ -54,7 +54,7 @@ describe("the router's sign-in check", () => {
   it('sends signed-in users away from the sign-in page, home by default', async () => {
     const { router } = await renderApp('/login');
 
-    await pageHeading('Recipes');
+    await pageHeading('Home');
     expect(router.currentRoute.value.fullPath).toBe('/');
   });
 
@@ -68,7 +68,7 @@ describe("the router's sign-in check", () => {
   it('never sends them to another site', async () => {
     const { router } = await renderApp(`/login?redirect=${encodeURIComponent('//example.com/')}`);
 
-    await pageHeading('Recipes');
+    await pageHeading('Home');
     expect(router.currentRoute.value.fullPath).toBe('/');
   });
 
@@ -190,7 +190,7 @@ describe('first-run setup', () => {
 
     const { router } = await renderApp('/setup');
 
-    await pageHeading('Recipes');
+    await pageHeading('Home');
     expect(router.currentRoute.value.fullPath).toBe('/');
     expect(calls.count).toBe(0);
   });
@@ -266,7 +266,7 @@ describe("the router's permission check", () => {
 
     await user.click(screen.getByRole('link', { name: 'Go to the home page' }));
 
-    await pageHeading('Recipes');
+    await pageHeading('Home');
   });
 
   it('checks it on navigating within the app too', async () => {

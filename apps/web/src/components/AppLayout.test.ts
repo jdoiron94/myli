@@ -22,7 +22,7 @@ describe('the layout', () => {
 
     await user.click(screen.getByRole('link', { name: 'Go to the home page' }));
 
-    const heading = await screen.findByRole('heading', { level: 1, name: 'Recipes' });
+    const heading = await screen.findByRole('heading', { level: 1, name: 'Home' });
     await waitFor(() => {
       expect(document.activeElement).toBe(heading);
     });

@@ -78,7 +78,7 @@ describe('a collection’s grocery list', () => {
     // Opened again at that address, as a reload would.
     const address = router.currentRoute.value.fullPath;
     await router.push('/');
-    await screen.findByRole('heading', { level: 1, name: 'Recipes' });
+    await screen.findByRole('heading', { level: 1, name: 'Home' });
     await router.push(address);
     await screen.findByRole('checkbox', { name: 'flour: 830 ml' });
     expect(shownLines()).toContain('salt (ticked) — Pancakes');

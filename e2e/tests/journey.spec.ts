@@ -64,12 +64,12 @@ async function signInAsAdmin(page: Page) {
   await page.goto('/login');
   await page.getByRole('textbox', { name: 'Email' }).fill(ADMIN.email);
   await signIn(page, ADMIN);
-  await expect(heading(page, 'Recipes')).toBeVisible();
+  await expect(heading(page, 'Home')).toBeVisible();
 }
 
-/** The recipe the journey writes, as home lists it. */
+/** The recipe the journey writes, as home shows it, among those recently added. */
 const listedRecipe = (page: Page) =>
-  page.getByRole('list', { name: 'Recipes' }).getByRole('link', { name: 'Weeknight Bread' });
+  page.getByRole('list', { name: 'Recently added' }).getByRole('link', { name: 'Weeknight Bread' });
 
 test('an admin sets up myli, invites someone and manages their account', async ({
   page,
@@ -99,7 +99,7 @@ test('an admin sets up myli, invites someone and manages their account', async (
   await test.step('the admin signs in', async () => {
     await signIn(page, ADMIN);
 
-    await expect(heading(page, 'Recipes')).toBeVisible();
+    await expect(heading(page, 'Home')).toBeVisible();
     await checkPage(page);
     await page.getByRole('button', { name: `Account: ${ADMIN.name}` }).click();
     await expect(page.getByRole('menu')).toBeVisible();
@@ -162,7 +162,7 @@ test('an admin sets up myli, invites someone and manages their account', async (
     await member.getByRole('button', { name: 'Create account' }).click();
 
     await signIn(member, MEMBER);
-    await expect(heading(member, 'Recipes')).toBeVisible();
+    await expect(heading(member, 'Home')).toBeVisible();
   });
 
   await test.step('the admin sees them on the Users page', async () => {
@@ -473,16 +473,24 @@ test('the recipe is found from home and search, rated, kept, collected, commente
   await signInAsAdmin(page);
   const listed = listedRecipe(page);
 
-  await test.step('home lists it, from the database, with or without search', async () => {
+  await test.step('home shows it, and so does All recipes, from the database, with or without search', async () => {
     await page.getByRole('link', { name: 'myli', exact: true }).click();
-    await expect(heading(page, 'Recipes')).toBeVisible();
+    await expect(heading(page, 'Home')).toBeVisible();
     await expect(listed).toBeVisible();
-    await expect(page.getByRole('status').filter({ hasText: 'recipe' })).toHaveText('1 recipe');
-    // Its card shows its cover, the upright one.
-    const cover = page.getByRole('article').locator('img');
+    // Its card shows its cover, the upright one, and who wrote it.
+    const card = page.getByRole('list', { name: 'Recently added' }).getByRole('article');
+    await expect(card).toContainText(`By ${ADMIN.name}`);
+    const cover = card.locator('img').first();
     await loaded(cover);
     expect(await portrait(cover)).toBe(true);
     await checkPage(page);
+
+    await page.getByRole('link', { name: 'All recipes', exact: true }).click();
+    await expect(heading(page, 'All recipes')).toBeVisible();
+    await expect(page.getByRole('status').filter({ hasText: 'recipe' })).toHaveText('1 recipe');
+    await checkPage(page);
+    await page.goBack();
+    await expect(listed).toBeVisible();
   });
 
   await test.step('search, from the header, finds it by its description, and filters it out', async () => {
@@ -862,7 +870,7 @@ test('the recipe is revised, deleted and restored from the trash', async ({ page
     await checkPage(page, { popup: true });
     await dialog.getByRole('button', { name: 'Delete recipe' }).click();
 
-    await expect(heading(page, 'Recipes')).toBeVisible();
+    await expect(heading(page, 'Home')).toBeVisible();
     await expect(page.getByRole('status').filter({ hasText: 'Deleted' })).toHaveText(
       'Deleted “Weeknight Bread”.',
     );
@@ -1057,7 +1065,7 @@ test('someone looks after their own account', async ({ page }) => {
     await page.getByRole('menuitem', { name: 'Sign out' }).click();
     await page.getByRole('textbox', { name: 'Email' }).fill(ADMIN.email);
     await signIn(page, { email: ADMIN.email, password: newPassword });
-    await expect(heading(page, 'Recipes')).toBeVisible();
+    await expect(heading(page, 'Home')).toBeVisible();
   });
 });
 
@@ -1095,6 +1103,6 @@ test('someone who forgot their password resets it with a link from whoever runs 
       ),
     ).toBeVisible();
     await signIn(page, { email: MEMBER.email, password: newPassword });
-    await expect(heading(page, 'Recipes')).toBeVisible();
+    await expect(heading(page, 'Home')).toBeVisible();
   });
 });

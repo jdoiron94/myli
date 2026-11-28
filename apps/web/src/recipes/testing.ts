@@ -256,7 +256,7 @@ export function cardParts(card: HTMLElement) {
     element?.textContent.replace(/\s+/g, ' ').trim();
   const tags = within(card).queryByRole('list', { name: 'Tags' });
   return {
-    title: text(within(card).getByRole('heading', { level: 2 })),
+    title: text(within(card).getByRole('heading')),
     facts: [...card.querySelectorAll('p span')].map((span) => text(span)).join(' '),
     tags: tags
       ? within(tags)

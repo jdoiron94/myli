@@ -64,7 +64,7 @@ describe('the sign-in page', () => {
     await user.type(passwordField(), 'correct horse battery staple');
     await user.keyboard('{Enter}');
 
-    await screen.findByRole('heading', { level: 1, name: 'Recipes' });
+    await screen.findByRole('heading', { level: 1, name: 'Home' });
     expect(router.currentRoute.value.fullPath).toBe('/');
   });
 
@@ -75,7 +75,7 @@ describe('the sign-in page', () => {
     await user.type(passwordField(), 'short');
     await user.click(signInButton());
 
-    await screen.findByRole('heading', { level: 1, name: 'Recipes' });
+    await screen.findByRole('heading', { level: 1, name: 'Home' });
     expect(signIns).toEqual([{ email: 'ada@example.com', password: 'short' }]);
   });
 

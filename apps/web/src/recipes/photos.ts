@@ -83,6 +83,9 @@ export const EDITOR_PHOTO_SIZES =
 /** A step's photo in the editor: 12rem wide from `sm` up, 10rem on phones. */
 export const STEP_EDITOR_PHOTO_SIZES = '(min-width: 40rem) 12rem, 10rem';
 
+/** A recipe card's cover in one of home's rows: four to a row from `lg` up, 1rem apart, else two. */
+export const HOME_CARD_SIZES = '(min-width: 64rem) 236px, calc((100vw - 3rem) / 2)';
+
 /**
  * A recipe card's cover: as wide as the widest card in either list, two to a row beside search's
  * filters (`lg:w-60`, 2rem from the results) from `lg` up, two from `sm`, one on phones.

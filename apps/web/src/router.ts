@@ -45,7 +45,17 @@ export const documentTitle = (pageTitle?: string) =>
 
 // Each page is loaded when it's first visited, so the first load only fetches what it shows.
 export const routes: RouteRecordRaw[] = [
-  { path: '/', name: 'home', component: () => import('./pages/HomePage.vue') },
+  {
+    path: '/',
+    name: 'home',
+    component: () => import('./pages/HomePage.vue'),
+    // Home listed every recipe, a page at a time, until All recipes took the list: an old link to
+    // one of its pages opens that page there.
+    beforeEnter: (to) =>
+      to.query.page === undefined
+        ? true
+        : { name: 'recipes', query: { page: to.query.page }, replace: true },
+  },
   {
     path: '/recipes',
     name: 'recipes',
