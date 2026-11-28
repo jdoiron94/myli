@@ -2,6 +2,7 @@
 import { LockIcon, StarIcon, TriangleAlertIcon } from '@lucide/vue';
 import { computed } from 'vue';
 import { RouterLink } from 'vue-router';
+import UserAvatar from '@/components/UserAvatar.vue';
 import { DIFFICULTY_LABELS, formatMinutes } from '@/recipes/format.ts';
 import { CARD_SIZES } from './photos.ts';
 import RecipePhoto from './RecipePhoto.vue';
@@ -48,6 +49,13 @@ const tags = computed(() => [
           {{ recipe.title }}
         </RouterLink>
       </h2>
+      <div class="flex items-center gap-2 text-sm text-muted-foreground">
+        <UserAvatar
+          :person="recipe.owner"
+          size="sm"
+        />
+        <span class="min-w-0 break-words"><span class="sr-only">By </span>{{ recipe.owner.name }}</span>
+      </div>
       <p
         v-if="facts.length > 0 || recipe.rating.average !== null || recipe.visibility === 'private'"
         class="flex flex-wrap items-center gap-x-2 text-sm text-muted-foreground"
