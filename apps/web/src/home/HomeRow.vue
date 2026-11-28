@@ -40,7 +40,7 @@ const headingId = useId();
     </div>
     <ul
       :aria-labelledby="headingId"
-      class="mt-4 grid grid-cols-2 gap-4 lg:grid-cols-4"
+      class="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4"
     >
       <li
         v-for="recipe in recipes"

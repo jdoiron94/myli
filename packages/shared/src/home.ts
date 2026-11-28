@@ -2,7 +2,7 @@ import { z } from 'zod';
 import { recipeSummarySchema } from './recipe-list.ts';
 import { tagSchema, tagTypeSchema } from './tags.ts';
 
-/** How many recipes each of home's rows shows at most: one line of four, or two of two. */
+/** How many recipes each of home's rows shows at most: one line of four on a wide screen. */
 export const HOME_ROW_LENGTH = 4;
 
 /** How many of the most used tags home offers to browse by. */
