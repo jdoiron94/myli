@@ -26,6 +26,7 @@ import { coversOf } from '../images/images.ts';
 import type { Logger } from '../logger.ts';
 import { HttpProblem } from '../problems.ts';
 import { ratingSummaries, summaryOf } from '../ratings/ratings.ts';
+import { peopleById } from '../users/people.ts';
 import type { RecipeSearchDocument } from './document.ts';
 import { RECIPES_INDEX, synonymGroup } from './settings.ts';
 import { isMeilisearchError } from './setup.ts';
@@ -257,6 +258,10 @@ function visibleHits(db: Db, user: PolicyUser, hits: SearchedRecipe[]): RecipeSu
   const ids = rows.map(({ id }) => id);
   const covers = coversOf(db, ids);
   const ratings = ratingSummaries(db, ids);
+  const person = peopleById(
+    db,
+    rows.map(({ ownerId }) => ownerId),
+  );
   return hits.flatMap((hit) => {
     const row = current.get(hit.id);
     if (!row || !can(user, 'recipe.read', row)) return [];
@@ -274,6 +279,7 @@ function visibleHits(db: Db, user: PolicyUser, hits: SearchedRecipe[]): RecipeSu
         visibility: row.visibility,
         cover: covers.get(hit.id) ?? null,
         rating: summaryOf(ratings, hit.id),
+        owner: person(row.ownerId),
       },
     ];
   });

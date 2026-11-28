@@ -14,7 +14,13 @@ import {
 } from '@/testing.ts';
 import type { Recipe, RecipeSummary } from './recipe.ts';
 import { recipeQuery } from './recipe.ts';
-import { answerTags, sampleDraft, sampleRecipe, staleRecipeResponse } from './testing.ts';
+import {
+  answerTags,
+  sampleDraft,
+  sampleRecipe,
+  sampleSummary,
+  staleRecipeResponse,
+} from './testing.ts';
 
 const ACTIONS = ['Favorite', 'Edit recipe', 'Share with everyone', 'Make private', 'Delete recipe'];
 /** The actions the page offers, in order. */
@@ -290,7 +296,7 @@ describe('what a reader can do with a recipe', () => {
     await screen.findByRole('heading', { level: 1, name: 'Recipe not found' });
   });
 
-  const bread: RecipeSummary = {
+  const bread: RecipeSummary = sampleSummary({
     id: 'recipe-bread',
     title: 'Weeknight Bread',
     difficulty: 'easy',
@@ -299,11 +305,7 @@ describe('what a reader can do with a recipe', () => {
     mealType: [],
     diet: [],
     tags: [],
-    allergens: [],
-    visibility: 'shared',
-    cover: null,
-    rating: { average: null, count: 0 },
-  };
+  });
 
   /** Opens `page`, then the recipe from it, deletes it and goes back to the page. */
   async function deleteFrom({

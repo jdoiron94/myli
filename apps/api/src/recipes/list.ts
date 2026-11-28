@@ -12,6 +12,7 @@ import type { Db } from '../db/database.ts';
 import { recipe, recipeTag, tag } from '../db/schema.ts';
 import { coversOf } from '../images/images.ts';
 import { ratingSummaries, summaryOf } from '../ratings/ratings.ts';
+import { peopleById } from '../users/people.ts';
 
 /**
  * `recipe.read` (policy.ts) restated in SQL, so lists can be paged in the database: shared
@@ -93,6 +94,10 @@ export function recipeSummaries(db: Db, user: PolicyUser, rows: SummaryRow[]): R
           .all();
   const covers = coversOf(db, ids);
   const ratings = ratingSummaries(db, ids);
+  const person = peopleById(
+    db,
+    readable.map(({ ownerId }) => ownerId),
+  );
   const named = (recipeId: string, type: TagType) =>
     tags.filter((t) => t.recipeId === recipeId && t.type === type).map((t) => t.name);
 
@@ -115,6 +120,7 @@ export function recipeSummaries(db: Db, user: PolicyUser, rows: SummaryRow[]): R
       visibility: row.visibility,
       cover: covers.get(row.id) ?? null,
       rating: summaryOf(ratings, row.id),
+      owner: person(row.ownerId),
     }),
   );
 }

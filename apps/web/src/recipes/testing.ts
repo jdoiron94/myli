@@ -243,6 +243,7 @@ export const sampleSummary = (overrides: Partial<RecipeSummary> = {}): RecipeSum
   visibility: 'shared',
   cover: null,
   rating: { average: null, count: 0 },
+  owner: { id: testUsers.editor.id, name: testUsers.editor.name, avatar: null },
   ...overrides,
 });
 

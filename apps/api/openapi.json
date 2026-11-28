@@ -1643,6 +1643,34 @@
           },
           "rating": {
             "$ref": "#/components/schemas/RatingSummary"
+          },
+          "owner": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "name": {
+                "type": "string"
+              },
+              "avatar": {
+                "anyOf": [
+                  {
+                    "$ref": "#/components/schemas/Avatar"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "Their profile photo, or `null` for their initials. Only signed-in users ever see it."
+              }
+            },
+            "required": [
+              "id",
+              "name",
+              "avatar"
+            ],
+            "description": "Who wrote it."
           }
         },
         "required": [
@@ -1657,7 +1685,8 @@
           "allergens",
           "visibility",
           "cover",
-          "rating"
+          "rating",
+          "owner"
         ]
       },
       "RatingSummary": {

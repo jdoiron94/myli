@@ -3,6 +3,7 @@ import { optionalImageSchema } from './image.ts';
 import { ratingSummarySchema } from './ratings.ts';
 import { DIFFICULTIES } from './recipe.ts';
 import { ALLERGENS } from './tags.ts';
+import { personSchema } from './user.ts';
 import { VISIBILITIES } from './visibility.ts';
 
 /** Recipes on one page of a list or of search results. Divides into rows of two, three and four. */
@@ -23,6 +24,7 @@ export const recipeSummarySchema = z
     visibility: z.enum(VISIBILITIES),
     cover: optionalImageSchema.describe('Its cover photo, if it has photos.'),
     rating: ratingSummarySchema,
+    owner: personSchema.describe('Who wrote it.'),
   })
   .meta({ id: 'RecipeSummary' });
 
