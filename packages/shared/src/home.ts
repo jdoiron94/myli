@@ -36,7 +36,7 @@ export const homeSchema = z
         'The drafts the reader saved last, on recipes they may still edit, the latest first. ' +
           'Viewers have none.',
       ),
-    fromOthers: row('Recipes others shared, newest first.'),
+    recent: row('The newest recipes the reader may see, their own included.'),
     topRated: row(
       'Rated recipes, best first, by the Bayesian average that search sorts by rating with.',
     ),

@@ -22,10 +22,10 @@ export function loadHome(db: Db, user: PolicyUser): Home {
   const newest = [desc(recipe.createdAt), asc(recipe.id)];
   const cards = (rows: Parameters<typeof recipeSummaries>[2]) => recipeSummaries(db, user, rows);
 
-  const fromOthers = db
+  const recent = db
     .select(SUMMARY_COLUMNS)
     .from(recipe)
-    .where(and(readable, ne(recipe.ownerId, user.id)))
+    .where(readable)
     .orderBy(...newest)
     .limit(HOME_ROW_LENGTH)
     .all();
@@ -86,7 +86,7 @@ export function loadHome(db: Db, user: PolicyUser): Home {
 
   return {
     drafts: draftsOf(db, user),
-    fromOthers: cards(fromOthers),
+    recent: cards(recent),
     topRated: cards(topRated),
     favorites: cards(favorites),
     quick: cards(quick),

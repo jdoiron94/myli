@@ -57,7 +57,7 @@ async function homeOf(t: TestApp, cookie: string): Promise<Home> {
 /** Each row by its recipes' titles, and the tags by name and count. */
 const titles = (home: Home) => ({
   drafts: home.drafts.map(({ title }) => title),
-  fromOthers: home.fromOthers.map(({ title }) => title),
+  recent: home.recent.map(({ title }) => title),
   topRated: home.topRated.map(({ title }) => title),
   favorites: home.favorites.map(({ title }) => title),
   quick: home.quick.map(({ title }) => title),
@@ -130,7 +130,7 @@ describe('GET /home', () => {
 
     expect(titles(await homeOf(t, reader.cookie))).toEqual({
       drafts: ['Chili, less cumin'],
-      fromOthers: ['Pho', 'Chili'],
+      recent: ['Toast', 'Pho', 'Chili'],
       topRated: ['Chili', 'Pho'],
       favorites: ['Toast', 'Pho'],
       quick: ['Toast', 'Pho'],
@@ -184,7 +184,7 @@ describe('GET /home', () => {
     expect(titles(await homeOf(t, reader.cookie))).toMatchObject({
       drafts: [],
       favorites: [],
-      fromOthers: ['Pho'],
+      recent: ['Pho'],
     });
   });
 });

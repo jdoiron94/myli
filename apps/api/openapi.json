@@ -3900,13 +3900,13 @@
             },
             "description": "The drafts the reader saved last, on recipes they may still edit, the latest first. Viewers have none."
           },
-          "fromOthers": {
+          "recent": {
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/RecipeSummary"
             },
             "maxItems": 4,
-            "description": "Recipes others shared, newest first."
+            "description": "The newest recipes the reader may see, their own included."
           },
           "topRated": {
             "type": "array",
@@ -3943,7 +3943,7 @@
         },
         "required": [
           "drafts",
-          "fromOthers",
+          "recent",
           "topRated",
           "favorites",
           "quick",

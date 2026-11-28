@@ -6415,8 +6415,8 @@ export interface components {
         Home: {
             /** @description The drafts the reader saved last, on recipes they may still edit, the latest first. Viewers have none. */
             drafts: components["schemas"]["HomeDraft"][];
-            /** @description Recipes others shared, newest first. */
-            fromOthers: components["schemas"]["RecipeSummary"][];
+            /** @description The newest recipes the reader may see, their own included. */
+            recent: components["schemas"]["RecipeSummary"][];
             /** @description Rated recipes, best first, by the Bayesian average that search sorts by rating with. */
             topRated: components["schemas"]["RecipeSummary"][];
             /** @description The reader’s favorites, the latest chosen first. Viewers keep none. */
