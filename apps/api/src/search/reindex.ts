@@ -88,17 +88,21 @@ export const reindexRecipesJob = defineJob({
 export const queueReindex = (db: Db): number => enqueueUnlessWaiting(db, reindexRecipesJob, {});
 
 /**
- * Queues a rebuild if the index is empty while SQLite has recipes, as after Meilisearch lost its
- * data or the index was new (spec §4). Run each time search is set up: on startup, and whenever
- * Meilisearch had to be set up again.
+ * Queues a rebuild unless the index holds one document for each recipe SQLite has outside the
+ * trash, as it does when it's in step (spec §4). It's empty after Meilisearch lost its data or when
+ * it's new, and holds others' recipes when the database was replaced and the index kept, which
+ * search would count, though it never shows them. Run each time search is set up: on startup, and
+ * whenever Meilisearch had to be set up again.
  */
-export async function queueReindexIfEmpty(db: Db, client: Meilisearch, logger: Logger) {
-  const { numberOfDocuments } = await client.index(RECIPES_INDEX).getStats();
-  if (numberOfDocuments > 0) return;
+export async function queueReindexIfBehind(db: Db, client: Meilisearch, logger: Logger) {
+  const { numberOfDocuments: indexed } = await client.index(RECIPES_INDEX).getStats();
   const recipes =
     db.select({ recipes: count() }).from(recipe).where(isNull(recipe.deletedAt)).get()?.recipes ??
     0;
-  if (recipes === 0) return;
+  if (indexed === recipes) return;
   const jobId = queueReindex(db);
-  logger.info({ recipes, jobId }, 'the search index is empty, rebuilding it');
+  logger.info(
+    { recipes, indexed, jobId },
+    'the search index is behind the database, rebuilding it',
+  );
 }

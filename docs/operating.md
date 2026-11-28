@@ -399,7 +399,7 @@ It works for any account that isn't deactivated, your own included, if you're th
 
 ## Rebuild the search index
 
-The search index is kept in step with the database as recipes change, and rebuilt by itself when it's found empty. Should search ever miss a recipe, rebuild it while the stack runs. Search keeps working meanwhile:
+The search index is kept in step with the database as recipes change, and rebuilt by itself when the API starts if it doesn't hold the database's recipes, as when it's empty or the database was replaced. Should search ever miss a recipe, rebuild it while the stack runs. Search keeps working meanwhile:
 
 ```sh
 docker compose exec api node src/reindex-search.ts
