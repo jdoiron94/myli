@@ -133,6 +133,7 @@ describe('the build', () => {
       const loaded = [
         'index.html',
         'src/pages/HomePage.vue',
+        'src/pages/AllRecipesPage.vue',
         'src/pages/RecipePage.vue',
         'src/pages/CookPage.vue',
         'src/pages/PublicRecipePage.vue',

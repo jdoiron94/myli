@@ -370,7 +370,7 @@ There are three roles: **admin**, **editor** and **viewer**.
 
 ### 3.4 Search and discovery
 
-Search is served by Meilisearch through the API (§4). Home's list of recipes isn't: it reads the database (Browsing, below).
+Search is served by Meilisearch through the API (§4). Home and the list of all recipes aren't: they read the database (Browsing, below).
 
 **Text search**
 - Typo-tolerant search across title, description, ingredient names, step text and tag names.
@@ -415,7 +415,7 @@ Different filters all apply. Excluding values leaves out recipes with any of the
 - Each result is checked against the database before it's shown, since the index can be behind: a recipe made private or deleted since never shows to anyone it no longer should. Nor is it counted, so the count matches what's shown.
 
 **Browsing**
-- Home lists every recipe the reader may see, newest first, 24 to a page, straight from the database (`GET /recipes`), so it works while search is unavailable. The page is in the address.
+- **All recipes** (`/recipes`) lists every recipe the reader may see, newest first, 24 to a page, straight from the database (`GET /recipes`), so it works while search is unavailable. The page is in the address.
 - **Home's rows** (`GET /home`) come from the database too, and hold only recipes the reader may see. Each has up to four recipes:
   - **Pick up where you left off:** the drafts the reader saved last, on recipes they may still edit, the latest first. All of them, since there's no other list of them. Viewers have none.
   - **New from the household:** recipes others shared, newest first. A recipe is dated by when it was written, even if it was shared later: sharing doesn't record when.
