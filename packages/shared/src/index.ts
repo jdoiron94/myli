@@ -59,6 +59,7 @@ export {
   commentSchema,
 } from './comments.ts';
 export {
+  changedRecipeParts,
   compareRecipes,
   diffList,
   diffText,
@@ -68,8 +69,10 @@ export {
   NUTRIENTS,
   type Nutrient,
   RECIPE_DETAILS,
+  RECIPE_PARTS,
   type RecipeComparison,
   type RecipeDetail,
+  type RecipePart,
   type RecipeStep,
   type TextPart,
 } from './compare.ts';
