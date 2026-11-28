@@ -1,5 +1,6 @@
 import { queryOptions, useMutation, useQueryClient } from '@tanstack/vue-query';
 import { api, responseData } from '@/api/client.ts';
+import { homeQuery } from '@/home/home.ts';
 
 /** Whether a recipe is one of the signed-in user's favorites. */
 export const favoriteQuery = (id: string) =>
@@ -19,9 +20,10 @@ export function useSetFavorite() {
       ).favorite,
     onSuccess: (favorite, { id }) => {
       queryClient.setQueryData(favoriteQuery(id).queryKey, favorite);
-      // Every page of the favorites list from before is out of date: forget them all, so none shows
-      // until fetched again (`recipeListQuery`).
+      // Every page of the favorites list from before is out of date, and so is home's row of them:
+      // forget them all, so none shows until fetched again (`recipeListQuery`, `homeQuery`).
       queryClient.removeQueries({ queryKey: ['recipe-list', 'favorites'] });
+      queryClient.removeQueries({ queryKey: homeQuery.queryKey });
     },
   });
 }
