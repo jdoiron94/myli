@@ -698,6 +698,12 @@ export const ENDPOINTS: readonly EndpointCase[] = [
   },
   {
     method: 'get',
+    path: '/activity',
+    access: 'signed-in',
+    send: (t, cookie) => request(t, 'GET', '/activity', cookie),
+  },
+  {
+    method: 'get',
     path: '/me/favorites',
     access: 'personal.write',
     send: (t, cookie) => request(t, 'GET', '/me/favorites?page=1', cookie),
