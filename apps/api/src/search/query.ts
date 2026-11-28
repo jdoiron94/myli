@@ -28,6 +28,7 @@ import { HttpProblem } from '../problems.ts';
 import { ratingSummaries, summaryOf } from '../ratings/ratings.ts';
 import { peopleById } from '../users/people.ts';
 import type { RecipeSearchDocument } from './document.ts';
+import { queueReindex } from './reindex.ts';
 import { RECIPES_INDEX, synonymGroup } from './settings.ts';
 import { isMeilisearchError } from './setup.ts';
 
@@ -221,9 +222,16 @@ export async function searchRecipes(
 
   const found = (main?.hits ?? []) as SearchedRecipe[];
   const hits = visibleHits(deps.db, user, found);
+  const behind = found.length - hits.length;
+  if (behind > 0) {
+    // The index is behind: what it says of other pages and of the counts may be too. A rebuild
+    // brings all of it in step, as waiting for each recipe's update wouldn't when one was lost.
+    const jobId = queueReindex(deps.db);
+    deps.logger.info({ behind, jobId }, 'the search index is behind the database, rebuilding it');
+  }
   // What SQLite left out isn't counted either, so the count matches what's shown, as just after
-  // a recipe was deleted. Other pages can still be behind; the facet counts are left as they are.
-  const totalHits = Math.max((main?.totalHits ?? 0) - (found.length - hits.length), 0);
+  // a recipe was deleted.
+  const totalHits = Math.max((main?.totalHits ?? 0) - behind, 0);
   return {
     hits,
     totalHits,

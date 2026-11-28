@@ -412,7 +412,7 @@ Different filters all apply. Excluding values leaves out recipes with any of the
 - The sorts are offered as best match, newest, top rated (by rating), quickest and longest. The best match is offered only for a search with words; without them, the newest come first.
 - Results are paginated, 24 to a page, and show a count for each filter value. A filter that takes any of its values (cuisine, meal type, difficulty) is counted without its own choices, so each of its other values shows what adding it would give.
 - Results include only recipes the caller may see (§2). Drafts are never searchable.
-- Each result is checked against the database before it's shown, since the index can be behind: a recipe made private or deleted since never shows to anyone it no longer should. Nor is it counted, so the count matches what's shown.
+- Each result is checked against the database before it's shown, since the index can be behind: a recipe made private or deleted since never shows to anyone it no longer should. Nor is it counted, so the count matches what's shown. A search that finds the index behind like this has it rebuilt, since what it says of other pages and of each filter value's count may be behind too.
 
 **Browsing**
 - **All recipes** (`/recipes`) lists every recipe the reader may see, newest first, 24 to a page, straight from the database (`GET /recipes`), so it works while search is unavailable. The page is in the address.
