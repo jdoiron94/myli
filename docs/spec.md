@@ -423,6 +423,7 @@ Different filters all apply. Excluding values leaves out recipes with any of the
   - **Your favorites:** the reader's favorites, the latest chosen first. Viewers keep none.
   - **Quick to make:** recipes that take 30 minutes or less in all, newest first, as search's range counts them.
   - **Browse by tag:** the twelve tags of the most recipes the reader may see, most first, leaving out allergens, which search can only exclude.
+- On home, each row's cards are under its heading, with a link to all of its kind: All recipes, search sorted by rating, Favorites, and search limited to 30 minutes. Each draft is a link that continues it in the editor, and each tag opens search filtered by it, with how many recipes have it. A row with nothing in it isn't shown. With no recipes at all, home says so, and offers editors and admins to write the first. Home links to All recipes, and an old link to a page of home, from when it listed every recipe, opens that page there.
 
 ### 3.5 Grocery lists (editors and admins)
 

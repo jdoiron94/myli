@@ -6435,7 +6435,8 @@ export interface components {
         };
         HomeTag: {
             id: number;
-            type: components["schemas"]["TagType"];
+            /** @enum {string} */
+            type: "cuisine" | "meal_type" | "diet" | "custom";
             /** @description As its creator wrote it. Allergens are lowercase: "tree nuts". */
             name: string;
             /** @description How many recipes the reader may see have it. */

@@ -196,7 +196,7 @@ try {
   };
 
   mkdirSync(out, { recursive: true });
-  await take(desktop, '/', 'Recipes', 'home');
+  await take(desktop, '/', 'Home', 'home');
   await take(desktop, `/recipes/${idOf('Grandma’s Apple Pie')}`, 'Grandma’s Apple Pie', 'recipe');
   await take(desktop, `/collections/${collection.id}/groceries`, 'Grocery list', 'grocery-list');
   const phone = await signedIn(devices['Pixel 7'], 'dark');

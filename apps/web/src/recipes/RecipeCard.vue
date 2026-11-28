@@ -13,7 +13,16 @@ import type { RecipeSummary } from './recipe.ts';
  * One recipe in a list or in search results. The whole card goes to the recipe, through its title's link,
  * so the link's name is just the title.
  */
-const props = defineProps<{ recipe: RecipeSummary }>();
+const props = withDefaults(
+  defineProps<{
+    recipe: RecipeSummary;
+    /** Its title's heading level: 3 under a heading of its own, as in home's rows. */
+    level?: 2 | 3;
+    /** How wide its cover shows, from the layout it's in (`photos.ts`). */
+    sizes?: string;
+  }>(),
+  { level: 2, sizes: CARD_SIZES },
+);
 
 const facts = computed(() =>
   [
@@ -36,11 +45,14 @@ const tags = computed(() => [
     <RecipePhoto
       v-if="recipe.cover"
       :image="recipe.cover"
-      :sizes="CARD_SIZES"
+      :sizes="sizes"
       class="aspect-[3/2] w-full object-cover"
     />
     <div class="flex flex-1 flex-col gap-2 p-4">
-      <h2 class="font-semibold break-words">
+      <component
+        :is="level === 3 ? 'h3' : 'h2'"
+        class="font-semibold break-words"
+      >
         <!-- Its box covers the card, so anywhere on it opens the recipe. -->
         <RouterLink
           :to="{ name: 'recipe', params: { id: recipe.id } }"
@@ -48,7 +60,7 @@ const tags = computed(() => [
         >
           {{ recipe.title }}
         </RouterLink>
-      </h2>
+      </component>
       <div class="flex items-center gap-2 text-sm text-muted-foreground">
         <UserAvatar
           :person="recipe.owner"

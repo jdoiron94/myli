@@ -4,6 +4,7 @@ import {
   HOME_TAG_LIMIT,
   type Home,
   type HomeDraft,
+  type HomeTag,
   type PolicyUser,
   QUICK_MINUTES,
 } from '@myli/shared';
@@ -82,7 +83,9 @@ export function loadHome(db: Db, user: PolicyUser): Home {
     .groupBy(tag.id)
     .orderBy(desc(count()), asc(tag.nameKey))
     .limit(HOME_TAG_LIMIT)
-    .all();
+    .all()
+    // Left out above already: this tells TypeScript.
+    .filter((row): row is HomeTag => row.type !== 'allergen');
 
   return {
     drafts: draftsOf(db, user),

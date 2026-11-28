@@ -3979,7 +3979,13 @@
             "exclusiveMinimum": 0
           },
           "type": {
-            "$ref": "#/components/schemas/TagType"
+            "type": "string",
+            "enum": [
+              "cuisine",
+              "meal_type",
+              "diet",
+              "custom"
+            ]
           },
           "name": {
             "type": "string",

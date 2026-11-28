@@ -107,6 +107,23 @@ export function answerRecipeList(list = NO_RECIPES) {
   apiServer.use(http.get(RECIPE_LIST_PATH, () => HttpResponse.json(list)));
 }
 
+const HOME_PATH = `${API_BASE_PATH}/home`;
+
+/** What home shows when there are no recipes. */
+export const NO_HOME: components['schemas']['Home'] = {
+  drafts: [],
+  recent: [],
+  topRated: [],
+  favorites: [],
+  quick: [],
+  tags: [],
+};
+
+/** Answers `GET /home` with `home`: nothing, unless given. */
+export function answerHome(home = NO_HOME) {
+  apiServer.use(http.get(HOME_PATH, () => HttpResponse.json(home)));
+}
+
 const FAVORITE_PATH = `${API_BASE_PATH}/recipes/:id/favorite`;
 
 /** Answers whether any recipe is one of the signed-in user's favorites: not, unless given. */
@@ -197,8 +214,8 @@ export interface RenderAppOptions {
 /**
  * Renders the whole app at `path`, once the page there has loaded. As in main.ts, the app mounts
  * while the router is still making its first navigation, which waits for the session and, when no
- * one is signed in, for whether setup is needed. It answers both from the options, the recipe
- * list and search with no recipes, and every recipe as unrated and uncommented, no favorite, with
+ * one is signed in, for whether setup is needed. It answers both from the options, home, the
+ * recipe list and search with no recipes, and every recipe as unrated and uncommented, no favorite, with
  * no note of the reader's, in none of their collections (they have none) and no draft, and the
  * reader with no profile photo, unless the test already answers them itself. Queries retry without waiting in between.
  */
@@ -208,7 +225,8 @@ export async function renderApp(
 ) {
   if (!answered('GET', SESSION_PATH)) answerSession(signedInAs ? testUsers[signedInAs] : null);
   if (!answered('GET', SETUP_PATH)) answerSetup(setupNeeded);
-  // Home lists recipes, and search searches for them.
+  // Home shows rows of recipes, All recipes lists them, and search searches for them.
+  if (!answered('GET', HOME_PATH)) answerHome();
   if (!answered('GET', RECIPE_LIST_PATH)) answerRecipeList();
   if (!answered('GET', SEARCH_PATH)) answerSearch();
   // A recipe's page asks for its ratings, its comments, whether it's a favorite, the reader's note
