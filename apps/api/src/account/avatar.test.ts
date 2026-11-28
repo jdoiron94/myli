@@ -171,6 +171,9 @@ describe('profile photos', () => {
     const { recipe } = await json<{ recipe: { id: string; owner: Named } }>(
       send(t, 'POST', '/recipes', editor.cookie, sampleRecipeRequest()),
     );
+    const {
+      recipes: [card],
+    } = await read<{ recipes: { owner: Named }[] }>('/recipes');
     const path = `/recipes/${recipe.id}`;
     const comment = await json<{ author: Named }>(
       send(t, 'POST', `${path}/comments`, editor.cookie, { body: 'Lovely.' }),
@@ -214,6 +217,7 @@ describe('profile photos', () => {
     const without = { id: admin.user.id, name: admin.user.name, avatar: null };
     expect({
       'recipe owner': recipe.owner,
+      'recipe card owner': card?.owner,
       'comment author': comment.author,
       'draft author': draft.author,
       'revision author': revision?.author,
@@ -223,6 +227,7 @@ describe('profile photos', () => {
       'audit actors': [...actors.values()],
     }).toEqual({
       'recipe owner': withPhoto,
+      'recipe card owner': withPhoto,
       'comment author': withPhoto,
       'draft author': withPhoto,
       'revision author': withPhoto,

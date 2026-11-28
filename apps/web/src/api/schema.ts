@@ -5805,6 +5805,13 @@ export interface components {
             /** @description Its cover photo, if it has photos. */
             cover: components["schemas"]["Image"] | null;
             rating: components["schemas"]["RatingSummary"];
+            /** @description Who wrote it. */
+            owner: {
+                id: string;
+                name: string;
+                /** @description Their profile photo, or `null` for their initials. Only signed-in users ever see it. */
+                avatar: components["schemas"]["Avatar"] | null;
+            };
         };
         RatingSummary: {
             /** @description The mean of its ratings, in stars, unrounded. `null` while it has none. */

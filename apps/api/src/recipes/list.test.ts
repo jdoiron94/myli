@@ -133,6 +133,7 @@ describe('GET /recipes', () => {
         visibility: 'private',
         cover: null,
         rating: { average: 4.5, count: 2 },
+        owner: { id: user.id, name: user.name, avatar: null },
       },
     ]);
   });
