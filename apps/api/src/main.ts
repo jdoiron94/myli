@@ -13,7 +13,7 @@ import type { Mailer } from './mail/mailer.ts';
 import { checkSmtpServer, createSmtpMailer, smtpConfigFrom } from './mail/smtp.ts';
 import { fetchPublic } from './outbound/fetch.ts';
 import { backfillRevisions } from './revisions/revisions.ts';
-import { queueReindexIfEmpty } from './search/reindex.ts';
+import { queueReindexIfBehind } from './search/reindex.ts';
 import { createSearchService } from './search/service.ts';
 import { setUpSearch } from './search/setup.ts';
 import { seedFirstAdmin } from './setup/seed.ts';
@@ -63,11 +63,12 @@ if (smtp) {
 }
 
 // Search is set up in the background: everything else works while Meilisearch is unavailable.
-// Each time, an empty index is rebuilt from SQLite, as after Meilisearch lost its data.
+// Each time, an index that isn't in step with SQLite is rebuilt from it, as after Meilisearch lost
+// its data.
 const search = createSearchService({
   setUp: async () => {
     const client = await setUpSearch({ url: env.MEILI_URL, masterKey: env.MEILI_MASTER_KEY });
-    await queueReindexIfEmpty(db, client, logger);
+    await queueReindexIfBehind(db, client, logger);
     return client;
   },
   logger,

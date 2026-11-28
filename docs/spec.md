@@ -525,7 +525,7 @@ Different filters all apply. Excluding values leaves out recipes with any of the
   - an admin action (the Search index page, in the Admin menu) and a CLI command (`node src/reindex-search.ts` in the API's container) build a fresh index and swap it in atomically
   - the Search index page says whether search works and how the latest rebuild went, and keeps checking while a rebuild is under way
   - it runs as a background job, one at a time with the index updates, so no update is lost in the swap
-  - each time search is set up (on startup, and again after Meilisearch lost its data), the API reindexes if the index is missing or empty while SQLite has recipes
+  - each time search is set up (on startup, and again after Meilisearch lost its data), the API reindexes unless the index holds one document for each recipe outside the trash: it's empty after Meilisearch lost its data, and holds another database's recipes when the database was replaced and the index kept
 - **Degraded mode.**
   - The API starts without Meilisearch and keeps trying to set it up in the background: its key, the index and the index settings. If Meilisearch loses its data, the API sets them up again.
   - `/readyz` reports whether SQLite and Meilisearch are available: `200`, or `503` with `application/problem+json` naming what isn't. `/healthz` only reports that the process is up.

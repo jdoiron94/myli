@@ -12,7 +12,7 @@ import { createLogger } from '../logger.ts';
 import { deleteRecipe } from '../recipes/recipes.ts';
 import { insertRecipe } from '../recipes/testing.ts';
 import { buildRecipeDocument, type RecipeSearchDocument } from './document.ts';
-import { queueReindexIfEmpty, rebuildRecipeIndex } from './reindex.ts';
+import { queueReindexIfBehind, rebuildRecipeIndex } from './reindex.ts';
 import { API_KEY, RECIPES_INDEX, RECIPES_SETTINGS } from './settings.ts';
 import { setUpSearch } from './setup.ts';
 import { MEILI_MASTER_KEY, meilisearchContainer, meilisearchUrl } from './testing.ts';
@@ -102,7 +102,7 @@ describe('rebuildRecipeIndex', () => {
   });
 });
 
-describe('queueReindexIfEmpty', () => {
+describe('queueReindexIfBehind', () => {
   const queued = () =>
     db
       .select()
@@ -112,7 +112,7 @@ describe('queueReindexIfEmpty', () => {
 
   it('queues a rebuild when the index is empty but SQLite has recipes', async () => {
     const id = insertRecipe(db, 'owner');
-    await queueReindexIfEmpty(db, client, silent);
+    await queueReindexIfBehind(db, client, silent);
     expect(queued()).toHaveLength(1);
 
     // The worker rebuilds it, after the update the recipe's creation queued.
@@ -140,15 +140,29 @@ describe('queueReindexIfEmpty', () => {
     ).toEqual(['succeeded', 'succeeded']);
   });
 
-  it('leaves an index alone that has recipes, and an empty one when SQLite has none', async () => {
-    await queueReindexIfEmpty(db, client, silent);
+  it('leaves an index alone that has each recipe, and an empty one when SQLite has none', async () => {
+    await queueReindexIfBehind(db, client, silent);
     expect(queued()).toEqual([]);
 
     const id = insertRecipe(db, 'owner');
     await recipes()
       .addDocuments([documentOf(id)])
       .waitTask();
-    await queueReindexIfEmpty(db, client, silent);
+    await queueReindexIfBehind(db, client, silent);
     expect(queued()).toEqual([]);
+  });
+
+  // A regression: an index kept when the database was replaced held the old one's recipes, which
+  // search counted, though it never showed them, so its count and pages didn't match what it
+  // showed.
+  it('queues a rebuild when the index holds recipes SQLite doesn’t have', async () => {
+    const id = insertRecipe(db, 'owner');
+    await recipes()
+      .addDocuments([documentOf(id), { ...documentOf(id), id: 'from-another-database' }])
+      .waitTask();
+
+    await queueReindexIfBehind(db, client, silent);
+
+    expect(queued()).toHaveLength(1);
   });
 });
