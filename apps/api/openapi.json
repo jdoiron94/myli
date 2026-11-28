@@ -4004,6 +4004,285 @@
           "recipes"
         ]
       },
+      "ActivityPage": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ActivityItem"
+            },
+            "description": "Newest first."
+          },
+          "nextBefore": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Where the next page starts, as `before`. `null` on the last page."
+          }
+        },
+        "required": [
+          "items",
+          "nextBefore"
+        ]
+      },
+      "ActivityItem": {
+        "oneOf": [
+          {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "type": "string",
+                "enum": [
+                  "added"
+                ]
+              },
+              "id": {
+                "type": "string",
+                "description": "Unique among items of activity, so a list can key them."
+              },
+              "actor": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string"
+                  },
+                  "name": {
+                    "type": "string"
+                  },
+                  "avatar": {
+                    "anyOf": [
+                      {
+                        "$ref": "#/components/schemas/Avatar"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "description": "Their profile photo, or `null` for their initials. Only signed-in users ever see it."
+                  }
+                },
+                "required": [
+                  "id",
+                  "name",
+                  "avatar"
+                ],
+                "description": "Who did it: never the reader."
+              },
+              "recipe": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string"
+                  },
+                  "title": {
+                    "type": "string",
+                    "description": "Its title now."
+                  }
+                },
+                "required": [
+                  "id",
+                  "title"
+                ]
+              },
+              "at": {
+                "type": "string",
+                "format": "date-time"
+              }
+            },
+            "required": [
+              "kind",
+              "id",
+              "actor",
+              "recipe",
+              "at"
+            ]
+          },
+          {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "type": "string",
+                "enum": [
+                  "changed"
+                ]
+              },
+              "id": {
+                "type": "string",
+                "description": "Unique among items of activity, so a list can key them."
+              },
+              "actor": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string"
+                  },
+                  "name": {
+                    "type": "string"
+                  },
+                  "avatar": {
+                    "anyOf": [
+                      {
+                        "$ref": "#/components/schemas/Avatar"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "description": "Their profile photo, or `null` for their initials. Only signed-in users ever see it."
+                  }
+                },
+                "required": [
+                  "id",
+                  "name",
+                  "avatar"
+                ],
+                "description": "Who did it: never the reader."
+              },
+              "recipe": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string"
+                  },
+                  "title": {
+                    "type": "string",
+                    "description": "Its title now."
+                  }
+                },
+                "required": [
+                  "id",
+                  "title"
+                ]
+              },
+              "at": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "revision": {
+                "type": "integer",
+                "minimum": 2,
+                "description": "The revision it published."
+              },
+              "message": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "What its author said changed, if they did."
+              },
+              "parts": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "enum": [
+                    "title",
+                    "description",
+                    "photos",
+                    "servings",
+                    "yield",
+                    "times",
+                    "ingredients",
+                    "steps",
+                    "tags",
+                    "difficulty",
+                    "source",
+                    "equipment",
+                    "nutrition"
+                  ]
+                },
+                "description": "The parts of the recipe it changed, from the revision before, in order."
+              }
+            },
+            "required": [
+              "kind",
+              "id",
+              "actor",
+              "recipe",
+              "at",
+              "revision",
+              "message",
+              "parts"
+            ]
+          },
+          {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "type": "string",
+                "enum": [
+                  "commented"
+                ]
+              },
+              "id": {
+                "type": "string",
+                "description": "Unique among items of activity, so a list can key them."
+              },
+              "actor": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string"
+                  },
+                  "name": {
+                    "type": "string"
+                  },
+                  "avatar": {
+                    "anyOf": [
+                      {
+                        "$ref": "#/components/schemas/Avatar"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "description": "Their profile photo, or `null` for their initials. Only signed-in users ever see it."
+                  }
+                },
+                "required": [
+                  "id",
+                  "name",
+                  "avatar"
+                ],
+                "description": "Who did it: never the reader."
+              },
+              "recipe": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string"
+                  },
+                  "title": {
+                    "type": "string",
+                    "description": "Its title now."
+                  }
+                },
+                "required": [
+                  "id",
+                  "title"
+                ]
+              },
+              "at": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "excerpt": {
+                "type": "string",
+                "description": "The comment's start, as plain text, up to 140 characters and an ellipsis."
+              }
+            },
+            "required": [
+              "kind",
+              "id",
+              "actor",
+              "recipe",
+              "at",
+              "excerpt"
+            ]
+          }
+        ]
+      },
       "InvitationList": {
         "type": "object",
         "properties": {
@@ -9231,6 +9510,71 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/Home"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "The request failed validation.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ValidationProblem"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Any other error, as RFC 9457 problem details.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/activity": {
+      "get": {
+        "tags": [
+          "Home"
+        ],
+        "summary": "List what others did lately",
+        "description": "Anyone signed in. Recipes others added, changes they published and comments they wrote, on the recipes the caller may see now, newest first, a page at a time. Never what the caller did themselves.",
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "pattern": "^\\d{1,16}\\.(?:added|changed|commented)\\.[\\w-]{1,64}$",
+              "description": "Only items older than this: the `nextBefore` of the page before."
+            },
+            "required": false,
+            "description": "Only items older than this: the `nextBefore` of the page before.",
+            "name": "before",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 50,
+              "default": 20
+            },
+            "required": false,
+            "name": "limit",
+            "in": "query"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "One page of it.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ActivityPage"
                 }
               }
             }

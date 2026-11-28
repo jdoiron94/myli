@@ -1,6 +1,7 @@
 import { OpenAPIHono } from '@hono/zod-openapi';
 import { API_BASE_PATH } from '@myli/shared';
 import { registerAccountRoutes } from './account/routes.ts';
+import { registerActivityRoutes } from './activity/routes.ts';
 import { registerAuditRoutes } from './audit/routes.ts';
 import type { Auth } from './auth/auth.ts';
 import type { BlobStore } from './blobs/store.ts';
@@ -91,6 +92,7 @@ export function createV1Router(deps: V1Deps) {
   registerPublicLinkRoutes(v1, { db: deps.db, blobs: deps.blobs });
   registerSearchRoutes(v1, { db: deps.db, search: deps.search });
   registerHomeRoutes(v1, { db: deps.db });
+  registerActivityRoutes(v1, { db: deps.db });
   // The same condition main.ts uses to create the mailer.
   const emailEnabled = deps.env.SMTP_HOST !== undefined;
   registerInvitationRoutes(v1, {

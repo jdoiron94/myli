@@ -21,6 +21,16 @@ export {
   setAvatarRequestSchema,
 } from './account.ts';
 export {
+  ACTIVITY_EXCERPT_LENGTH,
+  ACTIVITY_KINDS,
+  ACTIVITY_PAGE_SIZE_MAX,
+  type ActivityItem,
+  type ActivityPage,
+  activityItemSchema,
+  activityPageSchema,
+  activityQuerySchema,
+} from './activity.ts';
+export {
   AUDIT_ACTIONS,
   AUDIT_PAGE_SIZE_MAX,
   AUDIT_TARGET_TYPES,

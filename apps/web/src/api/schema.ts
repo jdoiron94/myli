@@ -4581,6 +4581,67 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/activity": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List what others did lately
+         * @description Anyone signed in. Recipes others added, changes they published and comments they wrote, on the recipes the caller may see now, newest first, a page at a time. Never what the caller did themselves.
+         */
+        get: {
+            parameters: {
+                query?: {
+                    /** @description Only items older than this: the `nextBefore` of the page before. */
+                    before?: string;
+                    limit?: number;
+                };
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description One page of it. */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ActivityPage"];
+                    };
+                };
+                /** @description The request failed validation. */
+                422: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ValidationProblem"];
+                    };
+                };
+                /** @description Any other error, as RFC 9457 problem details. */
+                default: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/invitations": {
         parameters: {
             query?: never;
@@ -6441,6 +6502,78 @@ export interface components {
             name: string;
             /** @description How many recipes the reader may see have it. */
             recipes: number;
+        };
+        ActivityPage: {
+            /** @description Newest first. */
+            items: components["schemas"]["ActivityItem"][];
+            /** @description Where the next page starts, as `before`. `null` on the last page. */
+            nextBefore: string | null;
+        };
+        ActivityItem: {
+            /** @enum {string} */
+            kind: "added";
+            /** @description Unique among items of activity, so a list can key them. */
+            id: string;
+            /** @description Who did it: never the reader. */
+            actor: {
+                id: string;
+                name: string;
+                /** @description Their profile photo, or `null` for their initials. Only signed-in users ever see it. */
+                avatar: components["schemas"]["Avatar"] | null;
+            };
+            recipe: {
+                id: string;
+                /** @description Its title now. */
+                title: string;
+            };
+            /** Format: date-time */
+            at: string;
+        } | {
+            /** @enum {string} */
+            kind: "changed";
+            /** @description Unique among items of activity, so a list can key them. */
+            id: string;
+            /** @description Who did it: never the reader. */
+            actor: {
+                id: string;
+                name: string;
+                /** @description Their profile photo, or `null` for their initials. Only signed-in users ever see it. */
+                avatar: components["schemas"]["Avatar"] | null;
+            };
+            recipe: {
+                id: string;
+                /** @description Its title now. */
+                title: string;
+            };
+            /** Format: date-time */
+            at: string;
+            /** @description The revision it published. */
+            revision: number;
+            /** @description What its author said changed, if they did. */
+            message: string | null;
+            /** @description The parts of the recipe it changed, from the revision before, in order. */
+            parts: ("title" | "description" | "photos" | "servings" | "yield" | "times" | "ingredients" | "steps" | "tags" | "difficulty" | "source" | "equipment" | "nutrition")[];
+        } | {
+            /** @enum {string} */
+            kind: "commented";
+            /** @description Unique among items of activity, so a list can key them. */
+            id: string;
+            /** @description Who did it: never the reader. */
+            actor: {
+                id: string;
+                name: string;
+                /** @description Their profile photo, or `null` for their initials. Only signed-in users ever see it. */
+                avatar: components["schemas"]["Avatar"] | null;
+            };
+            recipe: {
+                id: string;
+                /** @description Its title now. */
+                title: string;
+            };
+            /** Format: date-time */
+            at: string;
+            /** @description The comment's start, as plain text, up to 140 characters and an ellipsis. */
+            excerpt: string;
         };
         InvitationList: {
             /** @description Open invitations, newest first. */
