@@ -2,11 +2,27 @@ import { screen, within } from '@testing-library/vue';
 import { HttpResponse, http } from 'msw';
 import { describe, expect, it } from 'vitest';
 import { cardParts, sampleSummary } from '@/recipes/testing.ts';
-import { answerHome, apiServer, NO_HOME, problemResponse, renderApp } from '@/testing.ts';
+import {
+  answerActivity,
+  answerHome,
+  apiServer,
+  NO_HOME,
+  problemResponse,
+  renderApp,
+  testUsers,
+} from '@/testing.ts';
 
 const curry = sampleSummary();
 const buns = sampleSummary({ id: 'buns', title: 'Cardamom Buns' });
 const salad = sampleSummary({ id: 'salad', title: 'Herb Salad' });
+
+const added = {
+  kind: 'added' as const,
+  id: 'added:pho',
+  actor: { id: testUsers.admin.id, name: testUsers.admin.name, avatar: null },
+  recipe: { id: 'pho', title: 'Pho' },
+  at: '2026-11-27T18:00:00Z',
+};
 
 const nameOf = (region: HTMLElement) =>
   within(region).getByRole('heading', { level: 2 }).textContent.trim();
@@ -35,10 +51,20 @@ describe('home', () => {
         { id: 3, type: 'custom', name: 'Weeknight', recipes: 2 },
       ],
     });
+    answerActivity({ items: [added], nextBefore: null });
     await renderApp('/');
 
-    await screen.findByRole('region', { name: 'Recently added' });
+    await screen.findByRole('region', { name: 'Recent activity' });
     const regions = screen.getAllByRole('region');
+    expect(regions.map(nameOf)).toEqual([
+      'Pick up where you left off',
+      'Recently added',
+      'Top rated',
+      'Your favorites',
+      'Quick to make',
+      'Recent activity',
+      'Browse by tag',
+    ]);
     expect(
       Object.fromEntries(
         regions.map((region) => [
@@ -73,6 +99,10 @@ describe('home', () => {
       'Quick to make': {
         recipes: ['Herb Salad'],
         links: [['See all recipes that take 30 minutes or less', '/search?maxMinutes=30']],
+      },
+      'Recent activity': {
+        recipes: [],
+        links: [['See all activity', '/activity']],
       },
       'Browse by tag': {
         recipes: [],
@@ -122,6 +152,27 @@ describe('home', () => {
     await user.click(screen.getByRole('button', { name: 'Try again' }));
 
     await screen.findByRole('region', { name: 'Recently added' });
+  });
+
+  it('shows its rows while recent activity can’t be loaded, and tries that again when asked', async () => {
+    let failing = true;
+    answerHome({ ...NO_HOME, recent: [curry] });
+    apiServer.use(
+      http.get('/api/v1/activity', () =>
+        failing
+          ? problemResponse(500, 'Boom.')
+          : HttpResponse.json({ items: [added], nextBefore: null }),
+      ),
+    );
+    const { user } = await renderApp('/');
+
+    const activity = await screen.findByRole('region', { name: 'Recent activity' });
+    await within(activity).findByRole('alert');
+    expect(screen.getByRole('region', { name: 'Recently added' })).toBeDefined();
+    failing = false;
+    await user.click(within(activity).getByRole('button', { name: 'Try again' }));
+
+    await within(activity).findByText('Pho');
   });
 
   it('opens the same page of All recipes from an old link to a page of home', async () => {

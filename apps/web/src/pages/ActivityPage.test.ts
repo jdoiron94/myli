@@ -39,7 +39,7 @@ const added: ActivityItem = {
  * Answers the first page with `first` and the next with `next`, or while `failing.next` is set, with
  * a failure, however many times it's asked.
  */
-function answerActivity(first: ActivityPage, next?: ActivityPage, failing = { next: false }) {
+function answerPages(first: ActivityPage, next?: ActivityPage, failing = { next: false }) {
   apiServer.use(
     http.get('/api/v1/activity', ({ request }) => {
       if (new URL(request.url).searchParams.get('before') === null) {
@@ -62,7 +62,7 @@ const told = (item: HTMLElement) => ({
 
 describe('recent activity', () => {
   it('tells what others did, with links to it, and shows more below', async () => {
-    answerActivity(
+    answerPages(
       { items: [changed, commented], nextBefore: 'next' },
       { items: [added], nextBefore: null },
     );
@@ -103,7 +103,7 @@ describe('recent activity', () => {
 
   it('says why more couldn’t be shown, and tries again when asked', async () => {
     const failing = { next: true };
-    answerActivity(
+    answerPages(
       { items: [changed], nextBefore: 'next' },
       { items: [commented], nextBefore: null },
       failing,
@@ -122,7 +122,7 @@ describe('recent activity', () => {
   });
 
   it('says when there’s nothing yet', async () => {
-    answerActivity({ items: [], nextBefore: null });
+    answerPages({ items: [], nextBefore: null });
     await renderApp('/activity');
 
     await screen.findByText(

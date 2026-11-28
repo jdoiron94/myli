@@ -8,12 +8,14 @@ import { sessionQuery } from '@/auth/session.ts';
 import RetryableFailure from '@/components/RetryableFailure.vue';
 import HomeRow from '@/home/HomeRow.vue';
 import { homeQuery, tagSearch } from '@/home/home.ts';
+import RecentActivity from '@/home/RecentActivity.vue';
 import { pageNotice } from '@/lib/page-notice.ts';
 import { queryFromSearch } from '@/search/search.ts';
 
 /**
  * Rows of recipes (spec §3.4, Browsing), each linking to all of its kind, from the database rather
- * than search, so home works while search is unavailable. A row with nothing in it isn't shown.
+ * than search, so home works while search is unavailable, then recent activity and the tags. A row
+ * with nothing in it isn't shown.
  */
 
 const router = useRouter();
@@ -139,6 +141,9 @@ const tagsHeadingId = useId();
       :see-all="{ name: 'search', query: queryFromSearch({ maxMinutes: QUICK_MINUTES }) }"
       :see-all-of="`recipes that take ${String(QUICK_MINUTES)} minutes or less`"
     />
+
+
+    <RecentActivity />
 
     <section
       v-if="home.tags.length > 0"
