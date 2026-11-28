@@ -1,6 +1,7 @@
 import fc from 'fast-check';
 import { describe, expect, it } from 'vitest';
 import {
+  changedRecipeParts,
   compareRecipes,
   diffList,
   diffText,
@@ -94,6 +95,7 @@ function summary(comparison: RecipeComparison) {
         image ? `${body} (${image.id})` : body,
       ),
       nutrition: comparison.nutrition.length > 0 ? comparison.nutrition : undefined,
+      parts: changedRecipeParts(comparison).length > 0 ? changedRecipeParts(comparison) : undefined,
     }).filter(([, value]) => value !== undefined),
   );
 }
@@ -177,23 +179,30 @@ describe('comparing two versions', () => {
     ).toEqual({
       'nothing changed': {},
       'a tag renamed in between': {},
-      'one tag for another': { tags: ['+ Italian', '- American'] },
+      'one tag for another': { tags: ['+ Italian', '- American'], parts: ['tags'] },
       'an ingredient edited where it was': {
         ingredients: ['~ 3 cups flour → 2 cups flour', '= 1 tsp salt', '= # Topping', '= 1 egg'],
+        parts: ['ingredients'],
       },
       'a group’s label where an ingredient was': {
         ingredients: ['= 3 cups flour', '- 1 tsp salt', '+ # Dough', '= # Topping', '= 1 egg'],
+        parts: ['ingredients'],
       },
-      'a photo’s alt text': { photos: ['~ p1 The loaf → p1 The whole loaf', '= p2 In the oven'] },
+      'a photo’s alt text': {
+        photos: ['~ p1 The loaf → p1 The whole loaf', '= p2 In the oven'],
+        parts: ['photos'],
+      },
       'another photo where one was, as the cover': {
         details: ['coverImageId'],
         photos: ['- p1 The loaf', '+ p3 Sliced', '= p2 In the oven'],
+        parts: ['photos'],
       },
-      'only a step’s photo': { steps: ['= Mix.', '~ Bake. (p2) → Bake.'] },
+      'only a step’s photo': { steps: ['= Mix.', '~ Bake. (p2) → Bake.'], parts: ['steps'] },
       'details, the description and nutrition': {
         details: ['title', 'totalMinutes'],
         description: 'changed',
         nutrition: ['calories'],
+        parts: ['title', 'description', 'times', 'nutrition'],
       },
     });
   });

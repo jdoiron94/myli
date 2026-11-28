@@ -203,3 +203,50 @@ export function compareRecipes(
     ),
   };
 }
+
+/**
+ * The parts of a recipe as its editor groups its fields, in the editor's order: what a change is
+ * said to have changed, as when someone else published meanwhile, or in recent activity.
+ */
+export const RECIPE_PARTS = [
+  'title',
+  'description',
+  'photos',
+  'servings',
+  'yield',
+  'times',
+  'ingredients',
+  'steps',
+  'tags',
+  'difficulty',
+  'source',
+  'equipment',
+  'nutrition',
+] as const;
+
+export type RecipePart = (typeof RECIPE_PARTS)[number];
+
+const changedDetail =
+  (...names: RecipeDetail[]) =>
+  ({ details }: RecipeComparison) =>
+    names.some((name) => details.includes(name));
+
+const PART_CHANGED: Record<RecipePart, (comparison: RecipeComparison) => boolean> = {
+  title: changedDetail('title'),
+  description: ({ description }) => description !== null,
+  photos: (comparison) => comparison.photos !== null || changedDetail('coverImageId')(comparison),
+  servings: changedDetail('servings'),
+  yield: changedDetail('yield'),
+  times: changedDetail('prepMinutes', 'cookMinutes', 'totalMinutes'),
+  ingredients: ({ ingredients }) => ingredients !== null,
+  steps: ({ steps }) => steps !== null,
+  tags: ({ tags }) => tags !== null,
+  difficulty: changedDetail('difficulty'),
+  source: changedDetail('source'),
+  equipment: ({ equipment }) => equipment !== null,
+  nutrition: ({ nutrition }) => nutrition.length > 0,
+};
+
+/** The parts of a recipe that differ in `comparison`, in `RECIPE_PARTS`' order. */
+export const changedRecipeParts = (comparison: RecipeComparison): RecipePart[] =>
+  RECIPE_PARTS.filter((part) => PART_CHANGED[part](comparison));
