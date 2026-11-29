@@ -1,10 +1,10 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": ["config:best-practices", ":semanticCommits"],
-  "schedule": ["* 0-11 * * 1"],
+  "schedule": ["* * * * 1"],
   "lockFileMaintenance": {
     "enabled": true,
-    "schedule": ["* 0-11 * * 1"]
+    "schedule": ["* * * * 1"]
   },
   "prHourlyLimit": 0,
   "automerge": false,

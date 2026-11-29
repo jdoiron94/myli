@@ -300,7 +300,8 @@ myli is a self-hosted recipe app that runs with Docker Compose. It is built for 
 - Don't use MinIO: its Community Edition is archived and no longer ships official images.
 - Don't add Redis. Background jobs use the SQLite `job` table.
 - Docker images use multi-stage builds, run as a non-root user, have healthchecks, and pin their base images by tag and digest. Third-party images in `compose.yaml` are pinned the same way.
-- **Renovate** (`renovate.json`) opens dependency PRs on Mondays (before noon UTC), lockfile maintenance included, and only for releases at least a week old. It never merges one: every PR waits for review. `renovate.test.ts` (in `apps/api/src`) checks those two rules.
+- **Renovate** (`renovate.json`) opens dependency PRs on Mondays (all day, UTC), lockfile maintenance included, and only for releases at least a week old. It never merges one: every PR waits for review. `renovate.test.ts` (in `apps/api/src`) checks those two rules.
+  - The hosted app runs when it chooses, and acts on the schedule only if a run falls inside it. A window of half a day was missed, so keep it at least a day long.
   - Renovate reads its configuration only from the default branch, `main`.
   - Security fixes skip the schedule, which Renovate doesn't allow otherwise, but still wait a week. They need the repository's Dependabot alerts turned on.
   - `config:best-practices` sets 3 days for npm packages in a package rule, so the week-old rule is the last package rule. Keep it last.
