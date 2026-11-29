@@ -1,5 +1,28 @@
 # Changelog
 
+## [0.21.0](https://github.com/jdoiron94/myli/compare/v0.20.0...v0.21.0) (2026-11-29)
+
+
+### Features
+
+* **api:** `GET /activity`, what others did lately ([b57269d](https://github.com/jdoiron94/myli/commit/b57269d70f707b8f9028e4ff413f75373b50aa04))
+* **api:** GET /home, with each of home's rows ([625615e](https://github.com/jdoiron94/myli/commit/625615e1fd6beabbb3448ee773057098dbdbe650))
+* **api:** home's newest row holds the reader's own recipes too ([7853194](https://github.com/jdoiron94/myli/commit/785319466355c866e9ffce841b60f90b86f9c108))
+* **api:** name who wrote each recipe on its card ([f6e9899](https://github.com/jdoiron94/myli/commit/f6e9899568760b48841b3a3397c9fff8f3a935a8))
+* **web:** an Activity page of what others did lately ([73415b2](https://github.com/jdoiron94/myli/commit/73415b2d7f8d72b941c3addd73a16bb818deb3d4))
+* **web:** an All recipes page, at /recipes ([1464e25](https://github.com/jdoiron94/myli/commit/1464e250a3d2c8d4080e7f8e091569552072a139))
+* **web:** choosing a favorite forgets home's row of them too ([1a48a59](https://github.com/jdoiron94/myli/commit/1a48a59842c52dc9670aa3e139bcf26f9585a79d))
+* **web:** home shows recent activity below its rows ([7c3269e](https://github.com/jdoiron94/myli/commit/7c3269eb5fa8a3901c4c22d14f2ebbed4399c64e))
+* **web:** home shows rows of recipes ([fa698de](https://github.com/jdoiron94/myli/commit/fa698de5aa9f5182870f94e8fe538f4d83a73b3c))
+* **web:** one card to a line in home's rows on phones ([33c16dc](https://github.com/jdoiron94/myli/commit/33c16dc286c5a0dfd5588d85982c44b58c180d1b))
+* **web:** show who wrote each recipe on its card ([ff0c612](https://github.com/jdoiron94/myli/commit/ff0c612b85820e48e22784bf7e93713d2118dfb3))
+
+
+### Bug Fixes
+
+* **api:** a search that finds the index behind has it rebuilt ([bb5660b](https://github.com/jdoiron94/myli/commit/bb5660bda840ebd9d0facd150fce9f4e460ea02f))
+* **api:** rebuild the search index when it doesn't match the database ([d4fc53d](https://github.com/jdoiron94/myli/commit/d4fc53d62fa97e16e0b4722f85688c1e7699dbb8))
+
 ## [0.20.0](https://github.com/jdoiron94/myli/compare/v0.19.0...v0.20.0) (2026-11-28)
 
 
