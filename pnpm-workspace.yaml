@@ -6,7 +6,7 @@ packages:
 
 # Versions shared by more than one workspace package. Reference them as "catalog:".
 catalog:
-  '@types/node': 26.6.6
+  '@types/node': 26.6.12
   # The API's server and the web app's client must be the same release.
   better-auth: 1.7.18
   fast-check: 4.10.2
