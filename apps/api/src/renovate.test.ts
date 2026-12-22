@@ -10,8 +10,7 @@ const read = (path: string) => readFileSync(new URL(`../../../${path}`, import.m
 
 const config = z
   .looseObject({
-    schedule: z.array(z.string()),
-    lockFileMaintenance: z.looseObject({ schedule: z.array(z.string()) }),
+    lockFileMaintenance: z.looseObject({ enabled: z.boolean() }),
     automerge: z.boolean(),
     minimumReleaseAge: z.string(),
     vulnerabilityAlerts: z.looseObject({ minimumReleaseAge: z.string() }),
@@ -80,6 +79,14 @@ describe('the Renovate configuration', () => {
       'matchUpdateTypes',
     ]);
     expect(new Set(valuesOf(config, 'minimumReleaseAge'))).toEqual(new Set(['7 days']));
+  });
+
+  it('opens an update as soon as it is a week old: nothing has a schedule', () => {
+    expect(valuesOf(config, 'schedule')).toEqual([]);
+  });
+
+  it('never refreshes the lockfile on its own', () => {
+    expect(config.lockFileMaintenance.enabled).toBe(false);
   });
 
   it("updates the container tests' images, Meilisearch and Garage, together with compose.yaml's", () => {

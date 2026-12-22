@@ -300,10 +300,11 @@ myli is a self-hosted recipe app that runs with Docker Compose. It is built for 
 - Don't use MinIO: its Community Edition is archived and no longer ships official images.
 - Don't add Redis. Background jobs use the SQLite `job` table.
 - Docker images use multi-stage builds, run as a non-root user, have healthchecks, and pin their base images by tag and digest. Third-party images in `compose.yaml` are pinned the same way.
-- **Renovate** (`renovate.json`) opens dependency PRs on Mondays (all day, UTC), lockfile maintenance included, and only for releases at least a week old. It never merges one: every PR waits for review. `renovate.test.ts` (in `apps/api/src`) checks those two rules.
-  - The hosted app runs when it chooses, and acts on the schedule only if a run falls inside it. A window of half a day was missed, so keep it at least a day long.
+- **Renovate** (`renovate.json`) opens a dependency PR as soon as a release is a week old, with no schedule holding it back. It never merges a PR: every one waits for review. `renovate.test.ts` (in `apps/api/src`) checks these rules.
+  - The hosted app runs when it chooses, and acts on a schedule only if a run falls inside it. It missed a window of half a day, then all of Monday five weeks running, so don't add one.
+  - Lockfile maintenance is off, so indirect dependencies change only when a direct update needs them to. To move one that `pnpm audit` flags, re-resolve it by name: `pnpm update -r --depth Infinity <name>`.
   - Renovate reads its configuration only from the default branch, `main`.
-  - Security fixes skip the schedule, which Renovate doesn't allow otherwise, but still wait a week. They need the repository's Dependabot alerts turned on.
+  - Security fixes wait a week too (`vulnerabilityAlerts`). They need the repository's Dependabot alerts turned on.
   - `config:best-practices` sets 3 days for npm packages in a package rule, so the week-old rule is the last package rule. Keep it last.
   - A version Renovate can't find on its own gets a custom pattern (`customManagers`), and the test checks that the pattern still finds it: the Meilisearch and Garage images in `search/testing.ts` and `blobs/testing.ts`, and the pnpm the Dockerfiles install. Each is grouped with the copy it must match (`compose.yaml`, `packageManager`).
   - Renovate can't edit prose, so docs and comments point to where a version is pinned (`.node-version`, `packageManager`) instead of repeating it.
