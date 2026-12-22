@@ -28,7 +28,7 @@
     "typecheck": "tsc --noEmit && pnpm --recursive typecheck"
   },
   "devDependencies": {
-    "@biomejs/biome": "2.6.6",
+    "@biomejs/biome": "2.6.11",
     "@eslint/js": "10.0.1",
     "@types/node": "catalog:",
     "@vue/eslint-config-typescript": "14.9.0",
