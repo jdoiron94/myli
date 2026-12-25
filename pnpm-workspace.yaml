@@ -8,7 +8,7 @@ packages:
 catalog:
   '@types/node': 26.6.6
   # The API's server and the web app's client must be the same release.
-  better-auth: 1.7.18
+  better-auth: 1.7.31
   fast-check: 4.10.2
   fflate: 0.8.3
   # TypeScript 7 (the native compiler) ships no JS API, which vue-tsc and
